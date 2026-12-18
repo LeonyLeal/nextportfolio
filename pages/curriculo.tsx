@@ -268,19 +268,74 @@ function Curriculo({
 
               <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6">
                 <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
-                  Cursos
+                  Cursos &amp; Treinamentos
                 </h2>
-                <div className="mt-2.5 space-y-3">
-                  {resume.courses.map((course) => (
-                    <div key={course.title}>
-                      <p className="m-0 text-sm font-bold text-(--text-primary) sm:text-[15px]">
-                        {course.title}
-                      </p>
-                      <p className="m-0 mt-0.5 text-xs text-(--text-secondary) sm:text-[13px]">
-                        {course.institution} · {course.period}
-                      </p>
-                    </div>
-                  ))}
+                <div className="mt-3.5 space-y-4">
+                  {resume.courses.map((course) =>
+                    course.featured ? (
+                      <div
+                        key={course.title}
+                        className="rounded-2xl border border-(--border-strong) bg-(--bg-canvas) p-4"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-(--accent-link) uppercase">
+                            {course.institution}
+                          </span>
+                          {course.status && (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-surface) px-2.5 py-0.5 font-mono text-[10px] font-semibold text-(--text-primary)">
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-(--accent-link)"
+                              />
+                              {course.status}
+                            </span>
+                          )}
+                        </div>
+                        <p className="m-0 mt-1.5 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                          {course.title}
+                        </p>
+                        <p className="m-0 mt-0.5 font-mono text-[11px] text-(--text-secondary)">
+                          {[course.meta, course.period]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                        {course.description && (
+                          <p className="m-0 mt-2.5 text-xs leading-[1.55] text-(--text-secondary) sm:text-[13px]">
+                            {course.description}
+                          </p>
+                        )}
+                        {course.currentFocus && (
+                          <p className="m-0 mt-2 text-xs leading-[1.5] text-(--text-secondary)">
+                            <strong className="font-semibold text-(--text-primary)">
+                              Foco atual:
+                            </strong>{" "}
+                            {course.currentFocus}
+                          </p>
+                        )}
+                        {course.syllabus && course.syllabus.length > 0 && (
+                          <details className="mt-3 border-t border-(--border-subtle) pt-2.5">
+                            <summary className="cursor-pointer font-mono text-[11px] font-semibold text-(--accent-link) select-none hover:opacity-80">
+                              Ver ementa prevista
+                            </summary>
+                            <ul className="m-0 mt-2 space-y-1.5 pl-4 text-xs leading-[1.45] text-(--text-secondary)">
+                              {course.syllabus.map((topic) => (
+                                <li key={topic}>{topic}</li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
+                    ) : (
+                      <div key={course.title} className="px-1">
+                        <p className="m-0 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                          {course.title}
+                        </p>
+                        <p className="m-0 mt-0.5 text-xs text-(--text-secondary) sm:text-[13px]">
+                          {course.institution} · {course.period}
+                        </p>
+                      </div>
+                    )
+                  )}
                 </div>
               </section>
 

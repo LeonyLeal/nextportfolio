@@ -1,3 +1,15 @@
+export interface ResumeCourse {
+  title: string;
+  institution: string;
+  period: string;
+  status?: string;
+  meta?: string;
+  featured?: boolean;
+  description?: string;
+  currentFocus?: string;
+  syllabus?: string[];
+}
+
 export const resume = {
   name: "Leony Leal",
   role: "Desenvolvedor Fullstack & DevOps",
@@ -238,9 +250,31 @@ export const resume = {
   ],
   courses: [
     {
+      title: "System Design",
+      institution: "LINUXtips",
+      period: "2026",
+      status: "Em andamento",
+      meta: "Treinamento · 8 meses",
+      featured: true,
+      description:
+        "Foco em escalabilidade, tolerância a falhas, alta disponibilidade e arquitetura de sistemas distribuídos.",
+      currentFocus:
+        "Protocolos de rede (TCP/IP, HTTP, DNS), storage, RAID e I/O.",
+      syllabus: [
+        "Redes, storage, RAID e padrões de I/O",
+        "CAP, ACID, BASE, PACELC, modelagem e indexação",
+        "Cache, load balancers, proxies reversos, API gateways, BFFs e service mesh",
+        "Monólitos vs. microsserviços, concorrência e paralelismo",
+        "Comunicação síncrona (HTTP, REST, RPC, gRPC) e assíncrona (filas, eventos, streaming)",
+        "Scale Cube, sharding, particionamento e replicação de dados",
+        "CQRS, Saga, Event Sourcing e padrões de resiliência",
+        "Deployments (blue/green, canary), capacity planning, testes de carga, bulkhead, cell-based, SPOF/DR e observabilidade",
+      ],
+    },
+    {
       title: "Formação Full Stack - Hiring Coders #3",
       institution: "Gama Academy, VTEX",
       period: "Jun 2022",
     },
-  ],
+  ] as readonly ResumeCourse[],
 } as const;
