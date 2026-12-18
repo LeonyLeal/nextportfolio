@@ -70,7 +70,7 @@ const SKILLS: Skill[] = [
       "Configuração de servidores, orquestração de containers e práticas de CI/CD para operação contínua.",
     paragraphs: [
       "Responsável pela padronização de ambientes, proxy reverso e automação de entregas, aplicando práticas de CI/CD para aumentar a confiabilidade e a rastreabilidade de cada publicação.",
-      "Minha experiência envolve containers (Docker, Docker Swarm, Dockerfile, Docker Compose), Portainer, Nginx Proxy Manager, VPS Linux/Windows (IIS), Jenkins, GitLab e estudos aplicados em AWS (EC2, S3 e SQS).",
+      "Minha experiência envolve containers (Docker, Docker Swarm, Dockerfile e Docker Compose), proxy reverso (Traefik e Nginx), servidores Linux/Windows (IIS), pipelines em GitLab CI/CD, GitHub Actions e Jenkins, além de estudos aplicados em AWS (EC2, S3 e SQS).",
     ],
     glow: "rgba(168, 85, 247, 0.28)",
   },

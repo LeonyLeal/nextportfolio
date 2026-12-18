@@ -152,7 +152,10 @@ function Curriculo({
                 </div>
               </section>
 
-              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
+              <section
+                id="projetos"
+                className="scroll-mt-24 rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8"
+              >
                 <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-[22px]">
                   Projetos autorais &amp; P&amp;D
                 </h2>
@@ -160,8 +163,15 @@ function Curriculo({
                 <div className="mt-5 divide-y divide-(--border-subtle)">
                   {resume.projects.map((project, index) => (
                     <article
-                      key={project.title}
-                      className={index === 0 ? "pb-6" : "pt-6"}
+                      key={project.id}
+                      id={project.id}
+                      className={`scroll-mt-24 ${
+                        index === 0
+                          ? "pb-6"
+                          : index === resume.projects.length - 1
+                            ? "pt-6"
+                            : "py-6"
+                      }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="m-0 text-sm font-bold text-(--text-primary) sm:text-base">
@@ -220,14 +230,23 @@ function Curriculo({
                 <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
                   Competências
                 </h2>
-                <div className="mt-3.5 flex flex-wrap gap-2">
-                  {resume.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-1 text-xs font-medium text-(--text-secondary)"
-                    >
-                      {skill}
-                    </span>
+                <div className="mt-4 space-y-4">
+                  {resume.skillGroups.map((group) => (
+                    <div key={group.title}>
+                      <h3 className="m-0 font-mono text-[11px] font-semibold tracking-wide text-(--accent-link) uppercase">
+                        {group.title}
+                      </h3>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {group.items.map((skill) => (
+                          <span
+                            key={skill}
+                            className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-2.5 py-1 text-xs font-medium text-(--text-secondary)"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </section>

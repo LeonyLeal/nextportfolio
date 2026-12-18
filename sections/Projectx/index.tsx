@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { useState, type PointerEvent } from "react";
 import PatchNotesModal from "../../components/PatchNotesModal";
 import ScrollReveal from "../../components/ScrollReveal";
 import type { PublicLinks } from "../../data/publicLinks";
+import { resume } from "../../data/resume";
 import type {
   GithubRelease,
   GithubRepo,
@@ -334,6 +336,7 @@ export default function Projectxs({
     });
 
   const [featuredRepo, ...otherRepos] = visibleRepos;
+  const privateProjects = resume.projects.filter((project) => project.isPrivate);
 
   return (
     <section id="Section-D" className="mt-16 px-5 sm:mt-24 sm:px-6">
@@ -596,6 +599,70 @@ export default function Projectxs({
                 })}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Private / R&D featured projects (linked to resume details) */}
+        {privateProjects.length > 0 && (
+          <div className="mt-10 sm:mt-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="m-0 font-display text-lg font-bold tracking-tight text-(--text-primary) sm:text-xl">
+                Projetos privados &amp; P&amp;D
+              </h3>
+              <span className="font-mono text-[11px] text-(--text-secondary)">
+                Sem código público · detalhes no currículo
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
+              {privateProjects.map((project) => (
+                <article
+                  key={project.id}
+                  onPointerMove={handleSpotMove}
+                  onPointerLeave={handleSpotLeave}
+                  className="spotlight-card flex flex-col justify-between gap-4 overflow-hidden rounded-[22px] border border-(--border-subtle) bg-(--bg-surface) p-5 shadow-(--shadow-card) transition-colors hover:border-(--border-strong) sm:p-6"
+                >
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-2.5 py-0.5 font-mono text-[10px] font-medium text-(--text-secondary)">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-2.5 w-2.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="4" y="11" width="16" height="10" rx="2" />
+                          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                        </svg>
+                        {project.context}
+                      </span>
+                      <span className="font-mono text-[10px] text-(--text-secondary)">
+                        {project.period}
+                      </span>
+                    </div>
+
+                    <h4 className="m-0 mt-3 font-display text-lg leading-snug font-extrabold tracking-tight text-(--text-primary)">
+                      {project.shortTitle}
+                    </h4>
+
+                    <p className="m-0 mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/curriculo#${project.id}`}
+                    className="relative z-10 inline-flex w-fit items-center text-[13px] font-semibold text-(--accent-link) no-underline transition-opacity hover:opacity-80"
+                  >
+                    Ver detalhes no currículo →
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
         )}
       </ScrollReveal>
