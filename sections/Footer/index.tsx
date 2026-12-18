@@ -1,7 +1,9 @@
 import type { PointerEvent } from "react";
+import packageJson from "../../package.json";
 import ScrollReveal from "../../components/ScrollReveal";
 
 const currentYear = new Date().getFullYear();
+const appVersion = packageJson.version;
 
 type FooterProps = {
   onOpenContact: () => void;
@@ -48,7 +50,8 @@ export default function Footer({ onOpenContact }: FooterProps) {
         </ScrollReveal>
 
         <p className="m-0 mt-10 text-center font-mono text-xs text-(--text-secondary) opacity-80">
-          Leony Leal · Desenvolvedor Fullstack &amp; DevOps | {currentYear}
+          Leony Leal · Desenvolvedor Fullstack &amp; DevOps | v{appVersion} ·{" "}
+          {currentYear}
         </p>
       </div>
     </footer>
