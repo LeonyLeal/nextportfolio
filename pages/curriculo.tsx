@@ -154,7 +154,7 @@ function Curriculo({
 
               <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
                 <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-[22px]">
-                  Projetos autorais
+                  Projetos autorais &amp; P&amp;D
                 </h2>
 
                 <div className="mt-5 divide-y divide-(--border-subtle)">
@@ -179,6 +179,11 @@ function Curriculo({
                               {link.label} ↗
                             </a>
                           ))}
+                          {project.context && (
+                            <span className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-0.5 font-mono text-[11px] font-medium text-(--text-secondary)">
+                              {project.context}
+                            </span>
+                          )}
                           {project.period && (
                             <span className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-0.5 font-mono text-[11px] font-semibold text-(--accent-link)">
                               {project.period}
@@ -232,6 +237,9 @@ function Curriculo({
                   Formação
                 </h2>
                 <p className="m-0 mt-2.5 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                  {resume.education.course}
+                </p>
+                <p className="m-0 mt-0.5 text-xs text-(--text-secondary) sm:text-[13px]">
                   {resume.education.institution}
                 </p>
                 <p className="m-0 mt-1 font-mono text-xs text-(--accent-link)">

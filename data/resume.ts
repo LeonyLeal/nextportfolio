@@ -40,8 +40,11 @@ export const resume = {
     "OAuth 2.0",
     "GitHub Actions",
     "Vercel",
+    "Radix UI",
+    "Zod",
+    "NextAuth",
   ],
-  languages: ["Português", "Inglês"],
+  languages: ["Português (Nativo)", "Inglês (Intermediário)"],
   experience: {
     title: "Desenvolvedor Fullstack",
     company: "Level33",
@@ -60,6 +63,7 @@ export const resume = {
         items: [
           "Migração de sistemas React.js para Next.js com TypeScript e SSR para ganho de performance.",
           "Interfaces responsivas mobile-first com Redux, React Query, Tailwind CSS, MUI, Ant Design, zod e react-hook-form.",
+          "Atuação no desenvolvimento do motor front-end de uma plataforma interna white-label (SDUI) inspirada no VTEX IO.",
         ],
       },
       {
@@ -78,12 +82,14 @@ export const resume = {
     ],
   },
   education: {
+    course: "Análise e Desenvolvimento de Sistemas",
     institution: "UNIP (Universidade Paulista)",
     period: "Jan 2019 - Jan 2021",
   },
   projects: [
     {
       title: "Geco — Gestão Condominial",
+      context: null,
       period: "2026",
       description:
         "Aplicativo multiplataforma (Linux, Windows e Android) com arquitetura local-first para controle financeiro de administradoras de condomínios.",
@@ -110,12 +116,26 @@ export const resume = {
       ],
     },
     {
-      title: "Projeto Pessoal de Sistema de Clones",
-      period: null,
+      title: "Sistema de Clones — Plataforma White-Label / CMS (SDUI)",
+      context: "P&D · Level33",
+      period: "2023 – 2024",
       description:
-        "Desenvolvimento de um sistema similar a um CMS com três partes: gerenciamento, geração de sites personalizados a partir de JSON e o site gerado.",
+        "Projeto interno (MVP) desenvolvido em equipe na Level33, com arquitetura inspirada no VTEX IO para gerar e personalizar sistemas web de clientes a partir de configurações JSON.",
       links: [],
-      highlights: [],
+      highlights: [
+        {
+          label: "Motor de Renderização (Front-end)",
+          text: "atuação principal na aplicação cliente em Next.js (App Router) e TypeScript, estruturando uma arquitetura Server-Driven UI com rotas dinâmicas ([modulo]), registro declarativo de componentes (Radix UI Themes, @medusajs/ui e Tailwind CSS), mapas interativos (Leaflet) e theming dinâmico via JSON.",
+        },
+        {
+          label: "Formulários & Integração",
+          text: "implementação de tabelas e formulários dinâmicos com geração de schemas de validação em runtime via Zod e React Hook Form, autenticação com NextAuth, estado global (Recoil) e integração com APIs .NET e SQL Server (stored procedures).",
+        },
+        {
+          label: "Ecossistema & Colaboração",
+          text: "integração com painel CMS visual (Next.js) e API orquestradora (NestJS e MongoDB) que introspectava tabelas do SQL Server e publicava os arquivos JSON em branch dedicada (fluxo estilo GitOps), além de fluxo com feature branches e documentação técnica no GitLab.",
+        },
+      ],
     },
   ],
   courses: [
