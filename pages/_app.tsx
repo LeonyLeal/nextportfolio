@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { NextPage } from "next";
 import type { AppProps } from "next/app";
 import Head from "next/head";
@@ -181,6 +183,9 @@ export default function MyApp({ Component, pageProps }: PortfolioAppProps) {
         isOpen={isContactOpen}
         onClose={handleCloseContact}
       />
+
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }

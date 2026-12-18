@@ -1,6 +1,6 @@
 {
   "name": "nextportfolio",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,6 +9,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -18,14 +20,14 @@
     "@types/node": "^25.9.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.3",
-    "eslint": "9.39.1",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.15",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": "26.x"
   },
   "packageManager": "yarn@4.12.0+sha512.f45ab632439a67f8bc759bf32ead036a1f413287b9042726b7cc4818b7b49e14e9423ba49b18f9e06ea4941c1ad062385b1d8760a8d5091a1a31e5f6219afca8"
 }
