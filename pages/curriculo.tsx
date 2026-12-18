@@ -1,188 +1,240 @@
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { useState } from "react";
-import ContactProposalModal from "../components/ContactProposalModal";
+import { SocialIcon } from "../components/SocialIcons";
+import ThemeToggle from "../components/ThemeToggle";
 import { getPublicLinks, type PublicLinks } from "../data/publicLinks";
 import { resume } from "../data/resume";
+import type { SharedPageProps } from "./_app";
 
-type CurriculoProps = {
+type CurriculoProps = SharedPageProps & {
   publicLinks: PublicLinks;
 };
 
-const resumeSections = [
-  ["Base", [resume.location]],
-  ["Links", resume.links.map((link) => link.label)],
-  ["Competências", resume.skills],
-  ["Idiomas", resume.languages],
-] as const;
-
-function Curriculo({ publicLinks }: CurriculoProps) {
-  const [isContactOpen, setIsContactOpen] = useState(false);
-  const resumeLinks = resume.links.map((link) => ({
-    label: link.label,
-    href: publicLinks[link.key],
-  }));
+function Curriculo({
+  publicLinks,
+  theme,
+  onChangeTheme,
+  onOpenContact,
+}: CurriculoProps) {
+  const resumeLinks = resume.links
+    .map((link) => ({
+      key: link.key,
+      label: link.label,
+      href: publicLinks[link.key],
+    }))
+    .filter((link) => Boolean(link.href));
 
   return (
     <>
       <Head>
-        <title>Currículo - Leony Leal</title>
+        <title>Currículo — {resume.name}</title>
         <meta
           name="description"
-          content="Currículo de Leony Leal, Desenvolvedor Fullstack Sênior."
+          content={`Currículo de ${resume.name}, ${resume.role}.`}
         />
       </Head>
 
-      <main className="min-h-screen bg-(--color-primary) px-4 pt-24 pb-12 text-(--color-secondary) sm:px-6">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <main className="relative min-h-screen overflow-hidden px-5 pt-6 pb-20 sm:px-6 sm:pt-10">
+        <div
+          aria-hidden="true"
+          className="ambient-drift-corner pointer-events-none absolute -top-44 right-0 h-[480px] w-[620px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, var(--ambient-glow) 0%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1040px]">
+          {/* Top action bar */}
+          <div className="flex items-center justify-between gap-3">
             <Link
               href="/"
-              className="w-fit rounded border border-(--color-secondary)/30 px-4 py-2 text-sm font-semibold no-underline transition hover:bg-(--color-secondary) hover:text-(--color-primary)!"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-surface) px-4 text-sm font-semibold text-(--text-primary) no-underline transition hover:border-(--border-strong) hover:bg-(--bg-elevated)"
             >
-              Voltar ao portfólio
+              <span className="sm:hidden">← Voltar</span>
+              <span className="hidden sm:inline">← Voltar ao portfólio</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => setIsContactOpen(true)}
-              className="w-fit rounded bg-(--color-secondary) px-4 py-2 text-sm font-semibold text-(--color-primary)! no-underline transition hover:opacity-80"
-            >
-              Entrar em contato
-            </button>
+
+            <div className="flex items-center gap-2.5">
+              <ThemeToggle
+                theme={theme}
+                onToggle={(event) => onChangeTheme(undefined, event)}
+              />
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-(--cta-nav-bg) px-4 text-sm font-bold text-(--cta-nav-text) transition hover:opacity-90 active:scale-[0.98] sm:px-5"
+              >
+                Entrar em contato
+              </button>
+            </div>
           </div>
 
-          <article className="overflow-hidden rounded-2xl border border-(--color-secondary)/20 bg-(--color-primary) shadow-[0_18px_60px_rgba(0,0,0,.18)]">
-            <header className="bg-(image:--about-bg) px-6 py-8 text-white sm:px-10">
-              <p className="m-0 text-sm font-bold tracking-[0.22em] uppercase opacity-80">
-                Currículo
+          {/* Header */}
+          <header className="mt-10 flex flex-col justify-between gap-4 sm:mt-14 sm:flex-row sm:items-end">
+            <div>
+              <p className="m-0 font-mono text-[11px] font-semibold tracking-[0.06em] text-(--accent-link) uppercase sm:text-xs">
+                Currículo · {resume.location}
               </p>
-              <h1 className="m-0 mt-2 text-4xl font-black leading-none sm:text-6xl">
+              <h1 className="m-0 mt-1.5 font-display text-[36px] leading-none font-extrabold tracking-[-0.025em] text-(--text-primary) sm:text-[52px]">
                 {resume.name}
               </h1>
-              <p className="m-0 mt-3 text-lg font-semibold sm:text-2xl">
+              <p className="m-0 mt-2 text-base font-semibold text-(--text-secondary) sm:text-xl">
                 {resume.role}
               </p>
-            </header>
+            </div>
 
-            <div className="grid gap-0 lg:grid-cols-[18rem_1fr]">
-              <aside className="border-b border-(--color-secondary)/15 bg-(--color-secondary)/6 px-6 py-8 lg:border-r lg:border-b-0 lg:px-8">
-                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-                  {resumeSections.map(([title, items]) => (
-                    <section key={title}>
-                      <h2 className="m-0 border-b border-(--color-secondary)/25 pb-2 text-sm font-black tracking-[0.16em] uppercase">
-                        {title}
-                      </h2>
-                      <div className="mt-4 flex flex-col gap-2 text-sm leading-relaxed">
-                        {title === "Links"
-                          ? resumeLinks.map((link) => (
-                              <a
-                                key={link.label}
-                                href={link.href}
-                                target={link.href.startsWith("http") ? "_blank" : undefined}
-                                rel={
-                                  link.href.startsWith("http")
-                                    ? "noreferrer"
-                                    : undefined
-                                }
-                                className="font-semibold underline-offset-4 hover:underline"
-                              >
-                                {link.label}
-                              </a>
-                            ))
-                          : items.map((item) => <span key={item}>{item}</span>)}
-                      </div>
-                    </section>
+            {resumeLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold">
+                {resumeLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-(--border-subtle) bg-(--bg-surface) px-3.5 text-(--accent-link) no-underline transition hover:border-(--border-strong) hover:bg-(--bg-elevated)"
+                  >
+                    <SocialIcon name={link.key} className="h-4 w-4" />
+                    <span>{link.label}</span>
+                    <span aria-hidden="true" className="text-xs opacity-70">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </header>
+
+          {/* 2-column Bento grid */}
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 lg:grid-cols-[1.85fr_1fr] lg:items-start lg:gap-6">
+            {/* Left column */}
+            <div className="flex flex-col gap-5">
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-[22px]">
+                  Resumo profissional
+                </h2>
+                <div className="mt-3 space-y-3 text-sm leading-[1.65] text-(--text-secondary) sm:text-[15px]">
+                  {resume.summary.map((paragraph) => (
+                    <p key={paragraph} className="m-0">
+                      {paragraph}
+                    </p>
                   ))}
                 </div>
-              </aside>
+              </section>
 
-              <div className="px-6 py-8 sm:px-10">
-                <section>
-                  <h2 className="m-0 text-2xl font-black">
-                    Resumo profissional
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed opacity-90">
-                    {resume.summary}
-                  </p>
-                </section>
-
-                <section className="mt-10">
-                  <h2 className="m-0 text-2xl font-black">
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-[22px]">
                     Experiência profissional
                   </h2>
-                  <div className="mt-5 border-l-2 border-(--color-secondary)/25 pl-5">
-                    <h3 className="m-0 text-xl font-bold">
-                      {resume.experience.title}, {resume.experience.company}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold opacity-70">
-                      {resume.experience.period}
-                    </p>
-                    <ul className="mt-4 grid gap-3 pl-4 text-base leading-relaxed">
-                      {resume.experience.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </section>
+                  <span className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-1 font-mono text-[11px] font-semibold text-(--accent-link)">
+                    {resume.experience.period}
+                  </span>
+                </div>
+                <p className="m-0 mt-2 text-sm font-bold text-(--text-primary) sm:text-base">
+                  {resume.experience.title}, {resume.experience.company}
+                </p>
 
-                <section className="mt-10 grid gap-8 md:grid-cols-2">
-                  <div>
-                    <h2 className="m-0 text-2xl font-black">Formação</h2>
-                    <p className="mt-4 text-lg font-bold">
-                      {resume.education.institution}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold opacity-70">
-                      {resume.education.period}
-                    </p>
-                  </div>
-                  <div>
-                    <h2 className="m-0 text-2xl font-black">Cursos</h2>
-                    {resume.courses.map((course) => (
-                      <div key={course.title} className="mt-4">
-                        <p className="m-0 text-lg font-bold">{course.title}</p>
-                        <p className="m-0 mt-1 text-sm opacity-80">
-                          {course.institution}
-                        </p>
-                        <p className="m-0 mt-1 text-sm font-semibold opacity-70">
-                          {course.period}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
+                <div className="mt-5 space-y-5">
+                  {resume.experience.groups.map((group) => (
+                    <div key={group.title}>
+                      <h3 className="m-0 font-mono text-xs font-semibold tracking-wide text-(--accent-link) uppercase">
+                        {group.title}
+                      </h3>
+                      <ul className="m-0 mt-2 space-y-2 pl-4 text-sm leading-[1.6] text-(--text-secondary)">
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
-                <section className="mt-10">
-                  <h2 className="m-0 text-2xl font-black">
-                    Atividades extracurriculares
-                  </h2>
-                  <p className="mt-4 text-lg font-bold">
-                    {resume.extracurricular.title}
-                  </p>
-                  <p className="mt-2 text-base leading-relaxed opacity-90">
-                    {resume.extracurricular.description}
-                  </p>
-                </section>
-              </div>
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
+                  Atividades extracurriculares
+                </h2>
+                <p className="m-0 mt-2.5 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                  {resume.extracurricular.title}
+                </p>
+                <p className="m-0 mt-1.5 text-sm leading-[1.6] text-(--text-secondary)">
+                  {resume.extracurricular.description}
+                </p>
+              </section>
             </div>
-          </article>
+
+            {/* Right column */}
+            <aside className="flex flex-col gap-5">
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
+                  Competências
+                </h2>
+                <div className="mt-3.5 flex flex-wrap gap-2">
+                  {resume.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-1 text-xs font-medium text-(--text-secondary)"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
+                  Formação
+                </h2>
+                <p className="m-0 mt-2.5 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                  {resume.education.institution}
+                </p>
+                <p className="m-0 mt-1 font-mono text-xs text-(--accent-link)">
+                  {resume.education.period}
+                </p>
+              </section>
+
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
+                  Cursos
+                </h2>
+                <div className="mt-2.5 space-y-3">
+                  {resume.courses.map((course) => (
+                    <div key={course.title}>
+                      <p className="m-0 text-sm font-bold text-(--text-primary) sm:text-[15px]">
+                        {course.title}
+                      </p>
+                      <p className="m-0 mt-0.5 text-xs text-(--text-secondary) sm:text-[13px]">
+                        {course.institution} · {course.period}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6">
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
+                  Idiomas
+                </h2>
+                <p className="m-0 mt-2 text-sm text-(--text-secondary)">
+                  {resume.languages.join(" · ")}
+                </p>
+              </section>
+            </aside>
+          </div>
         </div>
-        <ContactProposalModal
-          isOpen={isContactOpen}
-          onClose={() => setIsContactOpen(false)}
-        />
       </main>
     </>
   );
 }
 
 Curriculo.hideNavbar = true;
-Curriculo.showThemeToggle = true;
 
 export default Curriculo;
 
 export const getServerSideProps: GetServerSideProps<
-  CurriculoProps
+  Omit<CurriculoProps, keyof SharedPageProps>
 > = async () => ({
   props: {
     publicLinks: getPublicLinks(),
