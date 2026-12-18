@@ -2,267 +2,325 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+@theme inline {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Default: Dark (Berry Pulse) */
 :root,
 [data-theme="dark"] {
-  --color-primary: #252525;
-  --color-secondary: #f4f4f4;
-  --color-scroll: rgba(0, 0, 0, 0.5);
-  --about-bg: linear-gradient(
-    180deg,
-    rgba(255, 0, 184, 0) 0%,
-    #ff00b8 17.19%,
-    #ff007a 80.73%,
-    rgba(255, 0, 122, 0) 100%
-  );
-  --bubble-bg: radial-gradient(
-    50% 50% at 50% 50%,
-    #cc0092 0%,
-    #ff4dcc 87.5%
-  );
+  color-scheme: dark;
+  --bg-canvas: #1e1e22;
+  --bg-surface: #27272c;
+  --bg-elevated: #313138;
+  --bg-footer: #16161a;
+  --bg-nav: rgba(30, 30, 34, 0.88);
+  --text-primary: #f5f5f7;
+  --text-secondary: #c4c4cc;
+  --text-on-accent: #ffffff;
+  --accent-primary: #d4008f;
+  --accent-primary-hover: #e4129f;
+  --accent-link: #ff5cb4;
+  --ambient-glow: rgba(212, 0, 143, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --cta-nav-bg: #f5f5f7;
+  --cta-nav-text: #1e1e22;
+  --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.22);
+  --scroll-track: #16161a;
+  --scroll-thumb: rgba(255, 255, 255, 0.18);
 }
 
+/* Light (Slate Daylight) */
 [data-theme="light"] {
-  --color-primary: #f7f8fb;
-  --color-secondary: #20242c;
-  --color-scroll: rgba(32, 36, 44, 0.35);
-  --about-bg: linear-gradient(
-    180deg,
-    rgba(129, 140, 248, 0) 0%,
-    #8b9cf6 17.19%,
-    #38bdf8 80.73%,
-    rgba(56, 189, 248, 0) 100%
-  );
-  --bubble-bg: radial-gradient(
-    50% 50% at 50% 50%,
-    #2563eb 0%,
-    #60a5fa 87.5%
-  );
+  color-scheme: light;
+  --bg-canvas: #f4f6fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceff6;
+  --bg-footer: #eceff6;
+  --bg-nav: rgba(244, 246, 250, 0.88);
+  --text-primary: #141821;
+  --text-secondary: #475569;
+  --text-on-accent: #ffffff;
+  --accent-primary: #4338ca;
+  --accent-primary-hover: #3730a3;
+  --accent-link: #4338ca;
+  --ambient-glow: rgba(67, 56, 202, 0.08);
+  --border-subtle: rgba(20, 24, 33, 0.1);
+  --border-strong: rgba(20, 24, 33, 0.22);
+  --cta-nav-bg: #141821;
+  --cta-nav-text: #ffffff;
+  --shadow-nav: 0 12px 32px rgba(20, 24, 33, 0.08);
+  --shadow-card: 0 16px 40px rgba(20, 24, 33, 0.06);
+  --scroll-track: #eceff6;
+  --scroll-thumb: rgba(20, 24, 33, 0.2);
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--bg-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  a {
+    color: inherit;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-secondary);
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-scroll);
-  border-radius: 25px;
+  background: var(--scroll-thumb);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--border-strong);
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden !important;
-  background: var(--color-primary);
-  scroll-padding-top: 5rem;
-}
-
-body {
-  margin: 0;
-  overflow: clip;
-  background: var(--color-primary);
-  color: var(--color-secondary);
-  font-family: Nunito, system-ui, sans-serif;
-  scroll-behavior: smooth;
-}
-
-a {
-  color: var(--color-secondary);
-}
-
-body.modal-open {
-  overflow: hidden;
-}
-
-@keyframes cardInOut {
-  0% {
-    top: 2rem;
-    right: calc(50% - 3rem);
-    left: calc(50% - 3rem);
-    height: 6em;
-    border-radius: 50%;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  100% {
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 100%;
-    z-index: 1;
-    border-radius: 1em;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-@keyframes cardOutIn {
-  0% {
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 100%;
-    z-index: 1;
-    border-radius: 1em;
-  }
-  100% {
-    top: 2rem;
-    right: calc(50% - 3rem);
-    left: calc(50% - 3rem);
-    height: 6em;
-    border-radius: 50%;
-  }
+/* View Transitions API — Circle Wipe theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-@keyframes cardFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(-1em);
-  }
-}
-
-@keyframes cardFadeOut {
-  0% {
-    transform: translateY(-1em);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes modalFadeOut {
-  0% {
-    transform: translate(0, -1em);
-  }
-  100% {
-    transform: translate(0);
-  }
-}
-
-@keyframes bubbleFloat {
-  0% {
-    transform: translate(var(--bubble-drift-start), 80px);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.35;
-  }
-  32% {
-    opacity: 0.9;
-  }
-  68% {
-    opacity: 0.85;
-  }
-  88% {
-    opacity: 0.25;
-  }
-  to {
-    transform: translate(var(--bubble-drift-end), -520px);
-    opacity: 0;
-  }
-}
-
-@keyframes navOutIn {
-  0% {
-    opacity: 0;
-    background: var(--color-primary);
-    transform: translate(0%, -200%);
-  }
-  100% {
-    opacity: 1;
-    background-size: contain;
-    transform: translate(0%, 0%);
-  }
-}
-
-@keyframes navInOut {
-  0% {
-    transform: translate(0%, -200%);
-  }
-  75% {
-    visibility: hidden;
-    background-color: transparent;
-    transform: translate(0%, -100%);
-  }
-  100% {
-    transform: translate(0%, 0%);
-  }
-}
-
-.section-title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 500;
-  user-select: none;
-}
-
-@media (min-width: 600px) {
-  .section-title {
-    font-size: 2.5rem;
-  }
-}
-
-.skill-card:hover .skill-card-bg {
-  animation: cardInOut 300ms forwards;
+::view-transition-old(root) {
   z-index: 1;
 }
 
-.skill-card:hover .skill-card-icon {
-  box-shadow: 0 0 5px 4px var(--shadow-hover);
-  animation: cardFadeIn 300ms forwards;
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
-.skill-card-bg {
-  animation: cardOutIn 300ms forwards;
+/* 1. Cursor-tracking spotlight (zero re-renders via CSS vars) */
+.spotlight-card {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
 }
 
-.skill-card-icon {
-  animation: cardFadeOut 300ms forwards;
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color, var(--ambient-glow)),
+    transparent 65%
+  );
+  transition: opacity 280ms ease;
+  z-index: 1;
 }
 
-.modal-icon {
-  animation: modalFadeOut 300ms forwards;
-}
-
-.bubble {
-  animation: bubbleFloat var(--bubble-duration) linear infinite;
-  animation-delay: var(--bubble-delay);
-}
-
-.about-carousel-word {
-  animation:
-    carouselEnter 900ms ease-out forwards,
-    carouselExit 800ms ease-in 2200ms forwards;
-}
-
-@keyframes carouselEnter {
+/* 2. Split-line mask & staggered entrance */
+@keyframes heroRevealLine {
   from {
     opacity: 0;
-    transform: translateX(-1em);
+    transform: translateY(20px);
+    clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
+    clip-path: inset(0 0 -10% 0);
   }
 }
 
-@keyframes carouselExit {
+@keyframes heroRevealFade {
   from {
-    opacity: 1;
-    transform: translateX(0);
+    opacity: 0;
+    transform: translateY(14px);
   }
   to {
-    opacity: 0;
-    transform: translateX(1em);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.hero-reveal-line {
+  animation: heroRevealLine 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.hero-reveal-fade {
+  animation: heroRevealFade 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* 3. Organic terminal cursor blink */
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+.cursor-blink {
+  animation: cursorBlink 1.15s ease-in-out infinite;
+}
+
+/* 5. Single-hue slow ambient drift */
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(calc(-50% + 26px), 16px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.ambient-drift {
+  animation: ambientDrift 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ambientDriftCorner {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-22px, 14px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.ambient-drift-corner {
+  animation: ambientDriftCorner 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 6. Overlay entrances */
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetInMobile {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialogInDesktop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay-backdrop-in {
+  animation: backdropIn 200ms ease-out both;
+}
+
+.overlay-sheet-in {
+  animation: sheetInMobile 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .overlay-sheet-in {
+    animation: dialogInDesktop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.overlay-menu-in {
+  animation: menuIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Project preview diagonal glare */
+.preview-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .preview-glare {
+  transform: translateX(120%);
 }
