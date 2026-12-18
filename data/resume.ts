@@ -8,7 +8,7 @@ export const resume = {
   ],
   summary: [
     "Desenvolvedor Fullstack & DevOps com 4 anos de atuação em sistemas web em produção, unindo construção de APIs em .NET, interfaces em Next.js e React, bancos de dados e administração de infraestrutura.",
-    "Também atuo diretamente em modelagem e otimização no SQL Server (queries complexas, transactions, procedures e triggers), autenticação com JWT e cookies, containers Docker e automação de deploys via práticas de CI/CD.",
+    "Também atuo diretamente em modelagem e otimização no SQL Server (queries complexas, transactions, procedures e triggers), autenticação com JWT e cookies, containers Docker, automação de deploys via práticas de CI/CD e projetos autorais multiplataforma com foco em arquitetura local-first e distribuição automatizada.",
   ],
   skills: [
     "Back-end",
@@ -34,6 +34,12 @@ export const resume = {
     "Groovy",
     "Jenkins",
     "Nginx",
+    "Rust",
+    "Tauri",
+    "SQLite",
+    "OAuth 2.0",
+    "GitHub Actions",
+    "Vercel",
   ],
   languages: ["Português", "Inglês"],
   experience: {
@@ -75,11 +81,43 @@ export const resume = {
     institution: "UNIP (Universidade Paulista)",
     period: "Jan 2019 - Jan 2021",
   },
-  extracurricular: {
-    title: "Projeto Pessoal de Sistema de Clones",
-    description:
-      "Desenvolvimento de um sistema similar a um CMS com três partes: gerenciamento, geração de sites personalizados a partir de JSON e o site gerado.",
-  },
+  projects: [
+    {
+      title: "Geco — Gestão Condominial",
+      period: "2026",
+      description:
+        "Aplicativo multiplataforma (Linux, Windows e Android) com arquitetura local-first para controle financeiro de administradoras de condomínios.",
+      links: [
+        { label: "Site", href: "https://geco.leony.dev" },
+        {
+          label: "Releases",
+          href: "https://github.com/LeonyLeal/geco-releases/releases/latest",
+        },
+      ],
+      highlights: [
+        {
+          label: "Aplicação & Dados",
+          text: "construído com Tauri 2 (Rust), React, TypeScript e SQLite (WAL), com cálculos em centavos inteiros, suporte multi-condomínio, importação/exportação .xlsx multi-aba e interface responsiva com 5 temas.",
+        },
+        {
+          label: "Segurança & Sincronização",
+          text: "autenticação OAuth 2.0 (PKCE S256) com Google Drive (escopo restrito drive.file), sessão criptografada localmente com AES-256-GCM e sync bidirecional por arquivo com checagem SHA-256 e resolução de conflitos.",
+        },
+        {
+          label: "Build & Release (DevOps)",
+          text: "automação de cross-compile e empacotamento (.AppImage, .deb, .exe via cargo-xwin e .apk assinado via Android SDK/NDK), versionamento SemVer, workflow no GitHub Actions para espelhamento de releases públicas sem expor código-fonte e landing page estática na Vercel.",
+        },
+      ],
+    },
+    {
+      title: "Projeto Pessoal de Sistema de Clones",
+      period: null,
+      description:
+        "Desenvolvimento de um sistema similar a um CMS com três partes: gerenciamento, geração de sites personalizados a partir de JSON e o site gerado.",
+      links: [],
+      highlights: [],
+    },
+  ],
   courses: [
     {
       title: "Formação Full Stack - Hiring Coders #3",

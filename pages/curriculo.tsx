@@ -153,15 +153,59 @@ function Curriculo({
               </section>
 
               <section className="rounded-[24px] border border-(--border-subtle) bg-(--bg-surface) p-6 sm:p-8">
-                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-xl">
-                  Atividades extracurriculares
+                <h2 className="m-0 font-display text-lg font-bold text-(--text-primary) sm:text-[22px]">
+                  Projetos autorais
                 </h2>
-                <p className="m-0 mt-2.5 text-sm font-bold text-(--text-primary) sm:text-[15px]">
-                  {resume.extracurricular.title}
-                </p>
-                <p className="m-0 mt-1.5 text-sm leading-[1.6] text-(--text-secondary)">
-                  {resume.extracurricular.description}
-                </p>
+
+                <div className="mt-5 divide-y divide-(--border-subtle)">
+                  {resume.projects.map((project, index) => (
+                    <article
+                      key={project.title}
+                      className={index === 0 ? "pb-6" : "pt-6"}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="m-0 text-sm font-bold text-(--text-primary) sm:text-base">
+                          {project.title}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-3">
+                          {project.links.map((link) => (
+                            <a
+                              key={link.label}
+                              href={link.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center text-xs font-semibold text-(--accent-link) no-underline transition-opacity hover:opacity-80"
+                            >
+                              {link.label} ↗
+                            </a>
+                          ))}
+                          {project.period && (
+                            <span className="inline-flex rounded-full border border-(--border-subtle) bg-(--bg-canvas) px-3 py-0.5 font-mono text-[11px] font-semibold text-(--accent-link)">
+                              {project.period}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <p className="m-0 mt-2 text-sm leading-[1.6] text-(--text-secondary)">
+                        {project.description}
+                      </p>
+
+                      {project.highlights.length > 0 && (
+                        <ul className="m-0 mt-3.5 space-y-2.5 pl-4 text-sm leading-[1.6] text-(--text-secondary)">
+                          {project.highlights.map((item) => (
+                            <li key={item.label}>
+                              <strong className="font-semibold text-(--text-primary)">
+                                {item.label}:
+                              </strong>{" "}
+                              {item.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
               </section>
             </div>
 
