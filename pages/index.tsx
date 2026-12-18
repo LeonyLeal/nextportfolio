@@ -1,19 +1,20 @@
 import type { GetServerSideProps } from "next";
 import rodapeComandos from "../constants/commands";
 import { getPublicLinks, type PublicLinks } from "../data/publicLinks";
-import Projectxs from "../sections/Projectx";
 import AboutMe from "../sections/AboutMe";
 import Footer from "../sections/Footer";
+import Projectxs from "../sections/Projectx";
 import Skills from "../sections/Skills";
-import Socials from "../sections/Social";
-import { getGithubData, type GithubData } from "../service/github";
 import { getRandomCommand, getYearsExperience } from "../service/fancy";
+import { getGithubData, type GithubData } from "../service/github";
+import type { SharedPageProps } from "./_app";
 
-type HomeProps = GithubData & {
-  command: string;
-  yearsExperience: number;
-  publicLinks: PublicLinks;
-};
+type HomeProps = GithubData &
+  SharedPageProps & {
+    command: string;
+    yearsExperience: number;
+    publicLinks: PublicLinks;
+  };
 
 export default function Home({
   repos,
@@ -22,27 +23,30 @@ export default function Home({
   yearsExperience,
   forbiddenTopics,
   publicLinks,
+  onOpenContact,
 }: HomeProps) {
   return (
-    <>
+    <main>
       <AboutMe
         profile={profile}
         command={command}
         yearsExperience={yearsExperience}
+        publicLinks={publicLinks}
       />
-      <Socials publicLinks={publicLinks} />
-      <Skills />
       <Projectxs
         repos={repos}
         forbiddenTopics={forbiddenTopics}
         publicLinks={publicLinks}
       />
-      <Footer publicLinks={publicLinks} />
-    </>
+      <Skills />
+      <Footer onOpenContact={onOpenContact} />
+    </main>
   );
 }
 
-export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
+export const getServerSideProps: GetServerSideProps<
+  Omit<HomeProps, keyof SharedPageProps>
+> = async () => {
   const experienceStartDate =
     process.env.EXPERIENCE_START_DATE ?? "2022-11-01";
 

@@ -1,81 +1,56 @@
-import Image from "next/image";
-import { useState } from "react";
-import ContactProposalModal from "../../components/ContactProposalModal";
-import type { PublicLinks } from "../../data/publicLinks";
+import type { PointerEvent } from "react";
+import ScrollReveal from "../../components/ScrollReveal";
 
 const currentYear = new Date().getFullYear();
 
-const internalLinks = [
-  ["Sobre", "/#Section-A"],
-  ["Skills", "/#Section-C"],
-  ["Github", "/#Section-D"],
-  ["Currículo", "/curriculo"],
-];
-
-const externalLinks = [
-  ["GitHub", "github"],
-  ["LinkedIn", "linkedin"],
-] as const;
-
 type FooterProps = {
-  publicLinks: PublicLinks;
+  onOpenContact: () => void;
 };
 
-export default function Footer({ publicLinks }: FooterProps) {
-  const [isProposalOpen, setIsProposalOpen] = useState(false);
+function handleSpotlightMove(event: PointerEvent<HTMLDivElement>) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+  event.currentTarget.style.setProperty("--spot-opacity", "1");
+}
 
+function handleSpotlightLeave(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.setProperty("--spot-opacity", "0");
+}
+
+export default function Footer({ onOpenContact }: FooterProps) {
   return (
-    <footer className="mt-24 border-t border-(--color-secondary)/20 px-6 py-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-        <div className="flex flex-col items-center gap-3 sm:flex-row">
-          <Image
-            src="/favico.png"
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded"
-          />
-          <div>
-            <p className="m-0 text-lg font-semibold">Leony Leal</p>
-            <p className="m-0 mt-1 text-sm opacity-75">
-              Desenvolvedor Fullstack | {currentYear}
-            </p>
-          </div>
-        </div>
-
-        <nav
-          aria-label="Links do rodapé"
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold sm:justify-end"
-        >
-          {internalLinks.map(([label, href]) => (
-            <a key={href} href={href} className="no-underline hover:underline">
-              {label}
-            </a>
-          ))}
-          {externalLinks.map(([label, linkKey]) => (
-            <a
-              key={label}
-              href={publicLinks[linkKey]}
-              target="_blank"
-              rel="noreferrer"
-              className="no-underline hover:underline"
-            >
-              {label}
-            </a>
-          ))}
-          <button
-            type="button"
-            onClick={() => setIsProposalOpen(true)}
-            className="cursor-pointer rounded border border-(--color-secondary)/30 bg-transparent px-3 py-1 font-semibold text-(--color-secondary) transition hover:bg-(--color-secondary) hover:text-(--color-primary)"
+    <footer className="relative mt-24 px-5 pb-12 sm:mt-28 sm:px-6">
+      <div className="mx-auto max-w-[1180px]">
+        <ScrollReveal>
+          <div
+            onPointerMove={handleSpotlightMove}
+            onPointerLeave={handleSpotlightLeave}
+            className="spotlight-card flex flex-col justify-between gap-6 overflow-hidden rounded-[28px] border border-(--border-subtle) bg-(--bg-surface) p-7 shadow-(--shadow-card) transition-colors hover:border-(--border-strong) sm:flex-row sm:items-center sm:rounded-[32px] sm:px-12 sm:py-12"
           >
-            Enviar contato
-          </button>
-        </nav>
+            <div className="relative z-10 max-w-xl">
+              <h2 className="m-0 font-display text-[26px] leading-[1.15] font-extrabold tracking-tight text-(--text-primary) sm:text-[38px]">
+                Entre em contato
+              </h2>
+              <p className="m-0 mt-2.5 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
+                Aberto a oportunidades profissionais, projetos freelance e
+                conversas técnicas.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="relative z-10 inline-flex h-12 w-full shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--cta-nav-bg) px-7 text-[15px] font-bold text-(--cta-nav-text) transition duration-150 hover:opacity-90 active:scale-[0.98] sm:h-[52px] sm:w-auto"
+            >
+              Enviar contato →
+            </button>
+          </div>
+        </ScrollReveal>
+
+        <p className="m-0 mt-10 text-center font-mono text-xs text-(--text-secondary) opacity-80">
+          Leony Leal · Desenvolvedor Fullstack &amp; DevOps | {currentYear}
+        </p>
       </div>
-      <ContactProposalModal
-        isOpen={isProposalOpen}
-        onClose={() => setIsProposalOpen(false)}
-      />
     </footer>
   );
 }
